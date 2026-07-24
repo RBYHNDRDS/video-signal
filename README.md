@@ -10,6 +10,18 @@ Use `$video-signal` for evidence-based video understanding. Use `$analyze-struct
 
 **Works with Codex, Claude Code, and other agents that support `SKILL.md` skills.**
 
+## See Analyze Video work
+
+<p align="center">
+  <a href="assets/demo.mp4?raw=1">
+    <img src="assets/demo.gif" alt="Animated walkthrough showing a local video request, the Gemini upload boundary, the structured report, and practical follow-up uses" width="100%" />
+  </a>
+</p>
+
+<p align="center"><sub>Synthetic example, real workflow. Click the animation for the higher-quality MP4.</sub></p>
+
+The walkthrough shows the full `$video-signal` path: one local video and an optional question go in, the selected file is uploaded to Gemini, and a structured evidence-conscious report comes back. The source video is not edited.
+
 ## Choose the analysis
 
 | Skill | Give it | It returns |
@@ -209,6 +221,10 @@ python3 skills/analyze-structure/scripts/make_teleprompter.py \
 video-signal/
 ├── SKILL.md
 ├── agents/openai.yaml
+├── assets/
+│   ├── demo.gif
+│   ├── demo.mp4
+│   └── hero.svg
 ├── scripts/analyze_video.py
 └── skills/
     └── analyze-structure/

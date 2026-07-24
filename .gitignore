@@ -16,3 +16,4 @@ structure_work/
 *.wmv
 *.3gp
 *.3gpp
+!assets/demo.mp4
