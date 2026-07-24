@@ -14,24 +14,27 @@ Use `$video-signal` for evidence-based video understanding. Use `$analyze-struct
 
 | Skill | Give it | It returns |
 |---|---|---|
-| [`$video-signal`](SKILL.md) | A local video file | A timestamped report with scenes, speech, visual observations, key moments, and practical uses |
+| [Analyze Video (`$video-signal`)](SKILL.md) | One local video and an optional question | A structured report explaining what happens, what is said and shown, and which moments matter |
 | [`$analyze-structure`](skills/analyze-structure/SKILL.md) | A timestamped transcript, video, or authorized source | A functional beat map, pacing analysis, original structure-transfer draft, report, and optional teleprompter |
 
 The two skills work independently. When both are installed, `$video-signal` can provide source observations before `$analyze-structure` maps the narrative.
 
-## Video Signal
+## Analyze Video (`$video-signal`)
 
-`$video-signal` sends a local video to Gemini through the official `google-genai` SDK and returns a structured markdown report.
+This skill answers: **What happens in this video, what is said and shown, and what should I do with it?**
 
-It can:
+Give it one local video and, optionally, a specific question. It validates and uploads that file to Gemini through the official `google-genai` SDK, waits for processing, and returns a markdown analysis.
 
-- summarize the complete video;
-- break scenes down by timestamp;
-- capture speech and audio notes;
-- record visible UI, products, gestures, text, and setting changes;
-- identify useful clips and content moments;
-- create focused ad teardowns, SOP drafts, meeting recaps, and creative briefs;
-- distinguish observation from inference.
+### What the default report contains
+
+| Section | What you get |
+|---|---|
+| Executive summary | What happens, the likely purpose, and the main takeaway |
+| Approximate timeline | Scene changes, visible actions, on-screen text, people, products, and settings |
+| Audio and speech | A spoken-content outline plus notes about music, silence, and unclear audio |
+| Visual details | UI, gestures, camera movement, edits, overlays, and notable objects |
+| Key moments | Potential clips, quotes, proof points, questions, and moments to investigate |
+| Practical uses | Ideas for an SOP, ad teardown, recap, brief, or content asset |
 
 Example:
 
@@ -40,6 +43,23 @@ Use $video-signal on this product demo.
 Create a timestamped report of the workflow, visible UI,
 customer claims, proof, and strongest moments for short-form clips.
 ```
+
+You can replace the default report with a focused request:
+
+```text
+Use $video-signal on this screen recording.
+List each action the presenter takes, the visible control they use,
+and an approximate timestamp. Mark anything you cannot see clearly.
+```
+
+### What it does not do
+
+- It does not cut, caption, reframe, render, or modify the video.
+- It does not guarantee verbatim transcription or frame-accurate timestamps.
+- It does not analyze an entire folder in one run.
+- It is not local-only: the selected video is uploaded to Gemini.
+
+Use exact transcription or editing tools after the analysis when wording and edit points must be precise.
 
 ## Analyze Structure
 

@@ -1,27 +1,75 @@
 ---
 name: video-signal
-description: Analyze local video files with Gemini from inside Codex or Claude Code. Use when the user provides a video path and wants a timestamped summary, scene breakdown, transcript notes, visual observations, ad teardown, SOP draft, meeting recap, demo notes, or custom video analysis prompt.
+description: Upload one local video to Gemini and return a customizable markdown analysis with a summary, approximate timeline, speech notes, visible details, key moments, and practical follow-up ideas. Use when the user wants to understand, summarize, inspect, or repurpose a local video; analyze an ad, demo, meeting, tutorial, screen recording, or UGC clip; or extract claims, objections, steps, and clip opportunities. This skill analyzes only—it does not edit video or guarantee a verbatim, frame-accurate transcript.
 ---
 
-# Video Signal
+# Analyze Video
 
-Use this skill when a task needs video understanding from a local file.
+Turn one local video into a structured markdown report through Gemini.
+
+## What This Skill Does
+
+Take:
+
+- one local video file;
+- an optional question or analysis request.
+
+Then:
+
+1. Validate the path and video format.
+2. Upload only that video to Gemini.
+3. Wait for Gemini to process it.
+4. Return a markdown report in the terminal or save it to a file.
+
+By default, report:
+
+- what happens and what the video appears to be for;
+- an approximate scene-by-scene timeline;
+- spoken-content and audio notes;
+- visible people, actions, products, UI, text, settings, and edits;
+- moments worth clipping, quoting, or investigating;
+- practical ways to reuse the material.
+
+## Use It For
+
+- “Tell me exactly what happens in this video.”
+- “Break this product demo into steps and visible UI changes.”
+- “Find the strongest claims, proof, objections, and CTA in this ad.”
+- “Turn this screen recording into an SOP draft.”
+- “Find moments that could become short-form clips.”
+- “Answer this specific question using evidence from the video.”
+
+## Do Not Use It For
+
+- cutting, captioning, reframing, rendering, or otherwise editing the video;
+- guaranteed verbatim transcription or frame-accurate timecodes;
+- analyzing a folder or video library in one run;
+- local-only or offline analysis;
+- media that must not be uploaded to Gemini.
+
+Use a dedicated transcription tool when exact wording is critical. Treat reported timestamps as approximate unless independently verified.
+
+## Privacy Boundary
+
+Upload only the video path explicitly passed to the script. Do not upload nearby files, project folders, credentials, or environment files. Confirm that Gemini is an appropriate destination for private or client media before running the analysis.
+
+The skill reads `GEMINI_API_KEY` from the environment. Never place the key in a command, prompt, report, or repository.
 
 ## Quick Use
 
-Run the bundled analyzer:
+Produce the default analysis:
 
 ```bash
 python scripts/analyze_video.py /path/to/video.mp4
 ```
 
-With a custom request:
+Ask a focused question:
 
 ```bash
 python scripts/analyze_video.py /path/to/video.mp4 --prompt "Extract every product claim and timestamp it."
 ```
 
-Save the report:
+Save the result:
 
 ```bash
 python scripts/analyze_video.py /path/to/video.mp4 --output report.md
@@ -36,9 +84,11 @@ python scripts/analyze_video.py /path/to/video.mp4 --output report.md
 ## Workflow
 
 1. Confirm the video path exists.
-2. Run `scripts/analyze_video.py`.
-3. Read the markdown report.
-4. If the user needs a narrower output, rerun with `--prompt`.
+2. Confirm that uploading the video to Gemini is appropriate.
+3. Run `scripts/analyze_video.py`.
+4. Read the markdown report and distinguish observations from inferences.
+5. Rerun with `--prompt` when the user needs a narrower answer.
+6. Verify exact quotes and edit points with a transcript or timeline before using them publicly.
 
 ## Reporting Standards
 
