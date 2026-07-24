@@ -1,9 +1,6 @@
 ---
 name: video-signal
 description: Analyze local video files with Gemini from inside Codex or Claude Code. Use when the user provides a video path and wants a timestamped summary, scene breakdown, transcript notes, visual observations, ad teardown, SOP draft, meeting recap, demo notes, or custom video analysis prompt.
-allowed-tools:
-  - Bash(python *)
-  - Bash(python3 *)
 ---
 
 # Video Signal

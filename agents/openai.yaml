@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Signal"
+  short_description: "Analyze local videos with structured evidence"
+  default_prompt: "Use $video-signal to produce a timestamped analysis of this video."

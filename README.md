@@ -1,110 +1,204 @@
-# Video Signal
+<p align="center">
+  <img src="assets/hero.svg" alt="Video Analysis Skills — understand the footage and map the structure" width="100%" />
+</p>
 
-Video Signal is a lightweight AI video-analysis skill for Codex and Claude Code.
+# Video Analysis Skills
 
-Give it a local video file and it returns a structured markdown report with a summary, timeline, speech notes, visual observations, key moments, and practical next steps. It is useful for screen recordings, Looms, UGC ads, tutorials, demos, sales calls, onboarding videos, and meeting clips.
+Portable AI skills for understanding what happens in a video—and why its structure works.
 
-The skill uses Gemini's video understanding through the official `google-genai` Python SDK, then brings the result back into your agent workflow.
+Use `$video-signal` for evidence-based video understanding. Use `$analyze-structure` to break a high-performing reference into transferable beats, then build an original script without copying its language.
 
-## What It Does
+**Works with Codex, Claude Code, and other agents that support `SKILL.md` skills.**
 
-- Summarizes what happens in a video
-- Breaks scenes down with timestamps when available
-- Extracts speech and audio notes
-- Captures visual details such as UI changes, text overlays, gestures, products, and setting changes
-- Flags key moments worth clipping or turning into content
-- Supports custom prompts for ad teardowns, SOPs, meeting recaps, and creative briefs
-- Uses explicit uncertainty rules so the model does not invent speakers, quotes, or claims
+## Choose the analysis
+
+| Skill | Give it | It returns |
+|---|---|---|
+| [`$video-signal`](SKILL.md) | A local video file | A timestamped report with scenes, speech, visual observations, key moments, and practical uses |
+| [`$analyze-structure`](skills/analyze-structure/SKILL.md) | A timestamped transcript, video, or authorized source | A functional beat map, pacing analysis, original structure-transfer draft, report, and optional teleprompter |
+
+The two skills work independently. When both are installed, `$video-signal` can provide source observations before `$analyze-structure` maps the narrative.
+
+## Video Signal
+
+`$video-signal` sends a local video to Gemini through the official `google-genai` SDK and returns a structured markdown report.
+
+It can:
+
+- summarize the complete video;
+- break scenes down by timestamp;
+- capture speech and audio notes;
+- record visible UI, products, gestures, text, and setting changes;
+- identify useful clips and content moments;
+- create focused ad teardowns, SOP drafts, meeting recaps, and creative briefs;
+- distinguish observation from inference.
+
+Example:
+
+```text
+Use $video-signal on this product demo.
+Create a timestamped report of the workflow, visible UI,
+customer claims, proof, and strongest moments for short-form clips.
+```
+
+## Analyze Structure
+
+`$analyze-structure` studies the *job* performed by each passage in a reference video.
+
+It records:
+
+- the opening contract and promised payoff;
+- functional beats such as pattern break, problem, proof, mechanism, step, reveal, or CTA;
+- the audience’s question before and after each beat;
+- pacing, duration, information gain, and transitions;
+- the retention pressures that keep the next line necessary;
+- a new script that preserves only the abstract sequence and timing.
+
+It deliberately does **not** imitate the creator’s wording, catchphrases, examples, facts, or persona.
+
+Example:
+
+```text
+Use $analyze-structure on this reference video.
+Show me why the opening holds attention, map every structural beat,
+then transfer only the functions and pacing to my topic.
+Run the originality check before showing me the new script.
+```
+
+### Before and after
+
+The reference might use this abstract sequence:
+
+```text
+unexpected claim → specific problem → proof → mechanism → three steps → payoff → CTA
+```
+
+The new script keeps that *sequence of jobs* while replacing the subject matter and language:
+
+```text
+new pattern break → audience-specific friction → your evidence →
+your explanation → your steps → your payoff → your next action
+```
+
+The included validator rejects long shared phrases and suspiciously close line rewrites.
 
 ## Install
 
-Clone the repo:
+Clone the repository:
 
 ```bash
 git clone https://github.com/RBYHNDRDS/video-signal.git
+cd video-signal
 ```
 
-Install the Python dependency:
+### Codex
 
 ```bash
-python -m pip install google-genai
+mkdir -p "${HOME}/.codex/skills"
+ln -s "${PWD}" "${HOME}/.codex/skills/video-signal"
+ln -s "${PWD}/skills/analyze-structure" "${HOME}/.codex/skills/analyze-structure"
 ```
 
-Set your Gemini API key:
+### Claude Code
 
 ```bash
-export GEMINI_API_KEY="your_key_here"
+mkdir -p "${HOME}/.claude/skills"
+ln -s "${PWD}" "${HOME}/.claude/skills/video-signal"
+ln -s "${PWD}/skills/analyze-structure" "${HOME}/.claude/skills/analyze-structure"
 ```
 
-For regular use inside Codex or Claude Code, place this folder in your skills directory and keep the folder name `video-signal`.
+For another skill-compatible agent, point its skills directory at either or both skill folders.
 
-## Usage
+## Requirements
 
-Analyze a video:
+### `$video-signal`
+
+- Python 3.10 or newer
+- `google-genai`
+- a `GEMINI_API_KEY` supplied through the environment
+
+Install the SDK:
 
 ```bash
-python scripts/analyze_video.py ~/Downloads/demo.mp4
+python -m pip install -r requirements.txt
 ```
 
-Save a report:
+`$video-signal` uploads the selected video to Gemini for processing. Use it only when that destination is appropriate for the media.
+
+### `$analyze-structure`
+
+- Python 3.10 or newer
+- a timestamped transcript for precise pacing
+- no Python packages, API keys, or network access for its validator, report, or teleprompter tools
+
+The host agent may use an authorized video-analysis or transcription tool to obtain the source transcript. The skill itself does not scrape or download videos.
+
+## Optional manual commands
+
+Analyze a local video:
 
 ```bash
-python scripts/analyze_video.py ~/Downloads/demo.mp4 --output demo-report.md
+python3 scripts/analyze_video.py input.mp4 \
+  --output reports/input-analysis.md
 ```
 
-Ask for a specific output:
+Validate and summarize a structural analysis:
 
 ```bash
-python scripts/analyze_video.py ~/Downloads/ad.mp4 \
-  --prompt "Create a direct-response ad teardown. Focus on hook, offer, proof, objections, pacing, and CTA."
+python3 skills/analyze-structure/scripts/structure_manifest.py \
+  validate skills/analyze-structure/examples/manifest.example.json
+
+python3 skills/analyze-structure/scripts/structure_manifest.py \
+  summary skills/analyze-structure/examples/manifest.example.json
 ```
 
-Use a different Gemini model:
+Check that the transferred script is sufficiently original:
 
 ```bash
-python scripts/analyze_video.py ~/Downloads/demo.mp4 --model gemini-2.5-flash
+python3 skills/analyze-structure/scripts/structure_manifest.py \
+  originality skills/analyze-structure/examples/manifest.example.json
 ```
 
-## Example Prompts
+Generate a visual structure report:
+
+```bash
+python3 skills/analyze-structure/scripts/make_report.py \
+  structure_work/manifest.json structure_work/report.html
+```
+
+Generate a standalone teleprompter:
+
+```bash
+python3 skills/analyze-structure/scripts/make_teleprompter.py \
+  structure_work/manifest.json structure_work/prompter.html
+```
+
+## Privacy and safety
+
+- `$video-signal` uploads only the video explicitly passed to its script.
+- `$analyze-structure` validation and exports run locally and make no network requests.
+- Neither skill contains credentials, telemetry, a downloader, or an automatic installer.
+- Source files are not replaced.
+- Reference URLs, transcript provenance, and timing remain visible in the manifest.
+- Structure transfer preserves abstract function—not distinctive expression.
+- Rewrites are checked for long shared phrases and close line-level similarity.
+
+## Repository layout
 
 ```text
-Turn this screen recording into a step-by-step SOP.
-```
-
-```text
-Extract all customer objections, product claims, and proof points from this UGC ad.
-```
-
-```text
-Summarize this product demo for a sales follow-up email.
-```
-
-```text
-Find the strongest clips for a short-form content edit.
-```
-
-## Supported Formats
-
-Common video formats include `mp4`, `mov`, `webm`, `avi`, `mpeg`, `mpg`, `flv`, `wmv`, `3gp`, and `3gpp`.
-
-## Troubleshooting
-
-If `GEMINI_API_KEY` is missing, add it to your shell profile or export it before running the script.
-
-If `google-genai` is missing, install it with:
-
-```bash
-python -m pip install google-genai
-```
-
-If Gemini reports that the model is unavailable, pass another model with `--model`.
-
-If long videos time out during processing, increase the timeout:
-
-```bash
-python scripts/analyze_video.py long-video.mp4 --timeout 600
+video-signal/
+├── SKILL.md
+├── agents/openai.yaml
+├── scripts/analyze_video.py
+└── skills/
+    └── analyze-structure/
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        ├── examples/manifest.example.json
+        ├── references/
+        └── scripts/
 ```
 
 ## License
 
-MIT
+Original implementations by Ruby Hoenderdos, released under the [MIT License](LICENSE).

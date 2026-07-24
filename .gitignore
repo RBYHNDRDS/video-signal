@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 venv/
 reports/
+structure_work/
 *.mp4
 *.mov
 *.webm
